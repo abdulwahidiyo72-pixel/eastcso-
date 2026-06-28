@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EASTCSO – Eastern Africa Statistical Training Centre Students Organisation</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logos">
+      <img src="eastc-logo.jpeg" alt="EASTC Logo" class="logo"/>
+      <img src="eastcso-logo.jpeg" alt="EASTCSO Logo" class="logo"/>
+    </div>
+    <div class="header-text">
+      <h1>EASTCSO</h1>
+      <p class="tagline">Eastern Africa Statistical Training Centre Students Organisation</p>
+      <p class="motto">"Serving Students Through Students" &nbsp;|&nbsp; <em>Achieving Excellence</em></p>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="leaders.html">Leaders</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="announcements.html">Announcements</a></li>
+      <li><a href="services.html">Student Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admin.html" class="btn-leader">Leader Login</a></li>
+    </ul>
+  </nav>
+</header>
+ <!-- ===== HERO SLIDESHOW ===== -->
+  <section class="hero-slide">
+  <div class="slide active" style="background-image:url('campus-photo.jpeg')">
+    <div class="slide-overlay">
+      <h2>Welcome to EASTCSO</h2>
+      <p>Your voice. Your organisation. Your future.</p>
+      <a href="about.html" class="btn-primary">Learn More</a>
+    </div>
+  </div>
+  <div class="slide" style="background-image:url('students-group.jpeg')">
+    <div class="slide-overlay">
+      <h2>United in Excellence</h2>
+      <p>Building tomorrow's statisticians and leaders.</p>
+      <a href="leaders.html" class="btn-primary">Meet Our Leaders</a>
+    </div>
+  </div>
+  </div>
+  <button class="slide-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+  <button class="slide-btn next" onclick="changeSlide(1)">&#10095;</button>
+  <div class="slide-dots" id="slideDots"></div>
+</section>
+
+
+
+<!-- ===== MAIN GRID ===== -->
+<main class="page-grid">
+  <!-- Main content -->
+  <section class="main-content">
+    <!-- Welcome -->
+    <div class="card welcome-card">
+      <h2>About EASTCSO</h2>
+      <p>The EASTC Students Organisation (EASTCSO) coordinates student activities, events, announcements, leadership information, and communication between students and the administration of the Eastern Africa Statistical Training Centre (EASTC).</p>
+      <p>Our mission is to empower every student through inclusive governance, quality services, and a spirit of excellence.</p>
+      <a href="about.html" class="btn-secondary">Read More →</a>
+    </div>
+
+    
+
+    <!-- Photo Gallery strip -->
+    <div class="card">
+      <h2>Gallery</h2>
+      <div class="gallery-strip">
+        <img src="campus-photo.jpeg" alt="EASTC Campus"/>
+        <img src="students-group.jpeg" alt="EASTCSO Students"/>
+        <img src="leaders-chart.jpeg" alt="Executive Organ"/>
+      </div>
+    </div>
+
+    <!-- Leadership summary table -->
+    <div class="card">
+      <h2>Key Leaders 2025/2026</h2>
+      <table class="leaders-table">
+        <thead>
+          <tr><th>Position</th><th>Name</th><th>Contact</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>President</td><td>Mario Macha</td><td>+255 693 827 599</td></tr>
+          <tr><td>Vice President</td><td>Nesta Msola</td><td>+255 780 480 730</td></tr>
+          <tr><td>Prime Minister</td><td>Tumaini Hosea</td><td>+255 689 624 944</td></tr>
+          <tr><td>Chief Secretary</td><td>Steven Ladislaus</td><td>+255 715 296 092</td></tr>
+        </tbody>
+      </table>
+      <a href="leaders.html" class="btn-secondary">Full Leadership →</a>
+    </div>
+  </section>
+  <!-- Left sidebar -->
+  <aside class="sidebar-left">
+    <div class="card">
+      <h3>Quick Links</h3>
+      <ul class="quick-links">
+        <li><a href="events.html">📅 Upcoming Events</a></li>
+        <li><a href="announcements.html">📢 Announcements</a></li>
+        <li><a href="services.html">🎓 Student Services</a></li>
+        <li><a href="leaders.html">👥 Our Leaders</a></li>
+        <li><a href="contact.html">📬 Contact Us</a></li>
+      </ul>
+    </div>
+    
+    <!-- Latest Events and Announcments preview -->
+    <div class="card">
+      <h2>Latest Announcements</h2>
+      <div id="latestAnnouncements">
+        <p class="muted">No announcements yet. Check back soon!</p>
+      </div>
+      <a href="announcements.html" class="btn-secondary">View All →</a>
+    </div>
+        <div class="card">
+      <h3>Upcoming Events</h3>
+      <div id="upcomingEvents">
+        <p class="muted">No upcoming events yet.</p>
+      </div>
+      <a href="events.html" class="btn-secondary">All Events →</a>
+    </div>
+
+
+    <div class="card">
+      <h3>Contact Info</h3>
+      <p>📍 Dar es Salaam, Tanzania</p>
+      <p>🌐 eastc.ac.tz</p>
+      <p>✉️ eastcso@eastc.ac.tz</p>
+    </div>
+  </aside>
+
+ 
+
+
+
+  <!-- Right sidebar -->
+  <aside class="sidebar-right">
+
+  </aside>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <img src="eastcso-logo.jpeg" alt="EASTCSO" class="footer-logo"/>
+      <p>Eastern Africa Statistical Training Centre Students Organisation</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="leaders.html">Leaders</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="services.html">Student Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Leader Access</h4>
+      <p>Leaders can log in to post events and announcements.</p>
+      <a href="admin.html" class="btn-primary">Leader Login</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025/2026 EASTCSO &mdash; "Serving Students Through Students"</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

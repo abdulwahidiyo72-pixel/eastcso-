@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Announcements – EASTCSO</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logos">
+      <img src="eastc-logo.jpeg" alt="EASTC Logo" class="logo"/>
+      <img src="eastcso-logo.jpeg" alt="EASTCSO Logo" class="logo"/>
+    </div>
+    <div class="header-text">
+      <h1>EASTCSO</h1>
+      <p class="tagline">Eastern Africa Statistical Training Centre Students Organisation</p>
+      <p class="motto">"Serving Students Through Students" &nbsp;|&nbsp; <em>Achieving Excellence</em></p>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="leaders.html">Leaders</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="announcements.html" class="active">Announcements</a></li>
+      <li><a href="services.html">Student Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="admin.html" class="btn-leader">Leader Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-banner">
+  <h2>Announcements</h2>
+  <p>Important notices from EASTCSO leadership</p>
+</div>
+
+<main style="padding:2rem;max-width:1000px;margin:0 auto;">
+  <div id="announcementsContainer">
+    <div class="empty-state">
+      <div class="empty-icon">📢</div>
+      <h3>No Announcements Yet</h3>
+      <p>Official announcements from EASTCSO leaders will appear here.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <img src="eastcso-logo.jpeg" alt="EASTCSO" class="footer-logo"/>
+      <p>Eastern Africa Statistical Training Centre Students Organisation</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="leaders.html">Leaders</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="services.html">Student Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Leader Access</h4>
+      <a href="admin.html" class="btn-primary">Leader Login</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025/2026 EASTCSO &mdash; "Serving Students Through Students"</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const announcements = JSON.parse(localStorage.getItem('eastcso_announcements') || '[]');
+    const container = document.getElementById('announcementsContainer');
+    if (announcements.length === 0) return;
+    container.innerHTML = announcements.map(a => `
+      <div class="post-card">
+        <div class="post-meta">
+          <span class="post-badge announcement">ANNOUNCEMENT</span>
+          <span class="post-date">📅 ${a.date}</span>
+          <span class="post-author">Posted by: ${a.postedBy}</span>
+        </div>
+        <h3>${a.title}</h3>
+        <p>${a.description}</p>
+        ${a.image ? `<img src="${a.image}" alt="Announcement Image" class="post-img"/>` : ''}
+      </div>
+    `).join('');
+  });
+</script>
+</body>
+</html>

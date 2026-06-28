@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact – EASTCSO</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logos">
+      <img src="eastc-logo.jpeg" alt="EASTC Logo" class="logo"/>
+      <img src="eastcso-logo.jpeg" alt="EASTCSO Logo" class="logo"/>
+    </div>
+    <div class="header-text">
+      <h1>EASTCSO</h1>
+      <p class="tagline">Eastern Africa Statistical Training Centre Students Organisation</p>
+      <p class="motto">"Serving Students Through Students" &nbsp;|&nbsp; <em>Achieving Excellence</em></p>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="leaders.html">Leaders</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="announcements.html">Announcements</a></li>
+      <li><a href="services.html">Student Services</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="admin.html" class="btn-leader">Leader Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="page-banner">
+  <h2>Contact Us</h2>
+  <p>Reach out to EASTCSO leadership</p>
+</div>
+
+<main style="padding:2rem;max-width:900px;margin:0 auto;">
+
+  <div class="contact-grid">
+    <div class="card">
+      <h2>Get In Touch</h2>
+      <p>📍 <strong>Address:</strong> Eastern Africa Statistical Training Centre, Dar es Salaam, Tanzania</p>
+      <p>✉️ <strong>Email:</strong> eastcso@eastc.ac.tz</p>
+      <p>🌐 <strong>Website:</strong> eastc.ac.tz</p>
+      <p>📞 <strong>President:</strong> Mario Macha – +255 693 827 599</p>
+      <p>📞 <strong>Chief Secretary:</strong> Steven Ladislaus – +255 715 296 092</p>
+    </div>
+
+    <div class="card">
+      <h2>Send a Message</h2>
+      <div id="contactForm">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="contactName" placeholder="Enter your full name"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="contactEmail" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="contactSubject" placeholder="What is this about?"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="contactMessage" rows="5" placeholder="Write your message here..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="submitContact()">Send Message</button>
+        <div id="contactSuccess" style="display:none;" class="success-msg">✅ Message submitted! A leader will get back to you soon.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message sent confirmation area -->
+  <div class="card" style="margin-top:2rem;background:#f0f8ff;border-left-color:#1565a8;">
+    <h2 style="color:#1565a8;">📬 Message Received</h2>
+    <p>Your message will be reviewed by the EASTCSO leadership team. To view and manage messages, leaders can access the <a href="admin.html" style="color:#1565a8;font-weight:700;">Leader Portal →</a></p>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <img src="eastcso-logo.jpeg" alt="EASTCSO" class="footer-logo"/>
+      <p>Eastern Africa Statistical Training Centre Students Organisation</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="leaders.html">Leaders</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="services.html">Student Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Leader Access</h4>
+      <a href="admin.html" class="btn-primary">Leader Login</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025/2026 EASTCSO &mdash; "Serving Students Through Students"</p>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+function submitContact() {
+  const name = document.getElementById('contactName').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const subject = document.getElementById('contactSubject').value.trim();
+  const message = document.getElementById('contactMessage').value.trim();
+  if (!name || !email || !message) { alert('Please fill in all required fields.'); return; }
+  const messages = JSON.parse(localStorage.getItem('eastcso_messages') || '[]');
+  messages.push({ name, email, subject, message, date: new Date().toLocaleDateString() });
+  localStorage.setItem('eastcso_messages', JSON.stringify(messages));
+  document.getElementById('contactSuccess').style.display = 'block';
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactSubject').value = '';
+  document.getElementById('contactMessage').value = '';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Leader Portal – EASTCSO</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logos">
+      <img src="eastc-logo.jpeg" alt="EASTC Logo" class="logo"/>
+      <img src="eastcso-logo.jpeg" alt="EASTCSO Logo" class="logo"/>
+    </div>
+    <div class="header-text">
+      <h1>EASTCSO</h1>
+      <p class="tagline">Leader Portal – Restricted Access</p>
+      <p class="motto">"Serving Students Through Students"</p>
+    </div>
+  </div>
+  <nav class="main-nav">
+    <ul>
+      <li><a href="index.html">← Back to Site</a></li>
+      <li id="logoutNav" style="display:none;"><a href="#" onclick="leaderLogout()">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection" style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:2rem;">
+  <div class="card" style="max-width:420px;width:100%;text-align:center;">
+    <div style="font-size:3rem;margin-bottom:1rem;">🔐</div>
+    <h2>Leader Login</h2>
+    <p>Only authorised EASTCSO leaders may access this portal.</p>
+    <div class="form-group">
+      <label>Leader Username</label>
+      <input type="text" id="loginUser" placeholder="e.g. president, secretary"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="Enter your password"/>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-top:0.5rem;" onclick="leaderLogin()">Login</button>
+    <div id="loginError" style="display:none;color:#c0392b;margin-top:0.5rem;font-weight:600;">❌ Invalid credentials. Try again.</div>
+    <p style="margin-top:1rem;font-size:0.8rem;color:#777;">Default credentials (for demo):<br/>Username: <strong>leader</strong> &nbsp;|&nbsp; Password: <strong>eastcso2026</strong></p>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminDashboard" style="display:none;padding:2rem;max-width:1000px;margin:0 auto;">
+
+  <div style="background:var(--blue-dark);color:#fff;padding:1.2rem 1.5rem;border-radius:12px;margin-bottom:2rem;display:flex;align-items:center;justify-content:space-between;">
+    <div>
+      <h2 style="margin:0;font-size:1.3rem;">Welcome, <span id="welcomeName">Leader</span> 👋</h2>
+      <p style="margin:0;opacity:0.8;font-size:0.9rem;">EASTCSO Leader Portal — Post events and announcements</p>
+    </div>
+    <button onclick="leaderLogout()" style="background:rgba(255,255,255,0.2);color:#fff;border:none;padding:0.5rem 1.2rem;border-radius:8px;cursor:pointer;font-weight:600;">Logout</button>
+  </div>
+
+  <!-- TAB NAV -->
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('postEvent')">📅 Post Event</button>
+    <button class="tab-btn" onclick="showTab('postAnnouncement')">📢 Post Announcement</button>
+    <button class="tab-btn" onclick="showTab('manageEvents')">🗂 Manage Events</button>
+    <button class="tab-btn" onclick="showTab('manageAnnouncements')">🗂 Manage Announcements</button>
+    <button class="tab-btn" onclick="showTab('viewMessages')">✉️ Messages</button>
+  </div>
+
+  <!-- POST EVENT -->
+  <div id="tab-postEvent" class="tab-panel active card">
+    <h3>Post a New Event</h3>
+    <div class="form-group">
+      <label>Event Title *</label>
+      <input type="text" id="evTitle" placeholder="e.g. Annual Sports Day 2026"/>
+    </div>
+    <div class="form-group">
+      <label>Description *</label>
+      <textarea id="evDesc" rows="4" placeholder="Describe the event..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Event Date</label>
+      <input type="date" id="evDate"/>
+    </div>
+    <div class="form-group">
+      <label>Location</label>
+      <input type="text" id="evLocation" placeholder="e.g. EASTC Main Hall"/>
+    </div>
+    <div class="form-group">
+      <label>Image (optional)</label>
+      <input type="file" id="evImage" accept="image/*"/>
+    </div>
+    <button class="btn-primary" onclick="postEvent()">📅 Publish Event</button>
+    <div id="evSuccess" style="display:none;" class="success-msg">✅ Event published successfully!</div>
+  </div>
+
+  <!-- POST ANNOUNCEMENT -->
+  <div id="tab-postAnnouncement" class="tab-panel card" style="display:none;">
+    <h3>Post a New Announcement</h3>
+    <div class="form-group">
+      <label>Announcement Title *</label>
+      <input type="text" id="anTitle" placeholder="e.g. Exam Schedule Released"/>
+    </div>
+    <div class="form-group">
+      <label>Description *</label>
+      <textarea id="anDesc" rows="4" placeholder="Write the announcement details..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Image (optional)</label>
+      <input type="file" id="anImage" accept="image/*"/>
+    </div>
+    <button class="btn-primary" onclick="postAnnouncement()">📢 Publish Announcement</button>
+    <div id="anSuccess" style="display:none;" class="success-msg">✅ Announcement published!</div>
+  </div>
+
+  <!-- MANAGE EVENTS -->
+  <div id="tab-manageEvents" class="tab-panel card" style="display:none;">
+    <h3>Manage Events</h3>
+    <div id="manageEventsContent"><p class="muted">No events yet.</p></div>
+  </div>
+
+  <!-- MANAGE ANNOUNCEMENTS -->
+  <div id="tab-manageAnnouncements" class="tab-panel card" style="display:none;">
+    <h3>Manage Announcements</h3>
+    <div id="manageAnnouncementsContent"><p class="muted">No announcements yet.</p></div>
+  </div>
+
+  <!-- VIEW MESSAGES -->
+  <div id="tab-viewMessages" class="tab-panel card" style="display:none;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+      <h3 style="margin:0;">📬 Student Messages</h3>
+      <button class="btn-delete" onclick="deleteAllMessages()" style="font-size:0.78rem;">🗑 Clear All</button>
+    </div>
+    <div id="adminMessages"><p class="muted">No messages yet.</p></div>
+  </div>
+
+</div>
+
+<footer class="site-footer" style="margin-top:3rem;">
+  <div class="footer-bottom">
+    <p>&copy; 2025/2026 EASTCSO &mdash; Leader Portal &mdash; Restricted Access</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+// ---- CREDENTIALS (simple demo auth) ----
+const LEADERS = [
+  { user: 'leader', pass: 'eastcso2026', name: 'EASTCSO Leader' },
+  { user: 'president', pass: 'president2026', name: 'Mario Macha (President)' },
+  { user: 'vicepresident', pass: 'vp2026', name: 'Nesta Msola (Vice President)' },
+  { user: 'secretary', pass: 'sec2026', name: 'Steven Ladislaus (Chief Secretary)' },
+  { user: 'primeminister', pass: 'pm2026', name: 'Tumaini Hosea (Prime Minister)' },
+];
+
+function leaderLogin() {
+  const user = document.getElementById('loginUser').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value.trim();
+  const match = LEADERS.find(l => l.user === user && l.pass === pass);
+  if (!match) {
+    document.getElementById('loginError').style.display = 'block';
+    return;
+  }
+  sessionStorage.setItem('eastcso_leader', JSON.stringify(match));
+  showDashboard(match);
+}
+
+function showDashboard(leader) {
+  document.getElementById('loginSection').style.display = 'none';
+  document.getElementById('adminDashboard').style.display = 'block';
+  document.getElementById('welcomeName').textContent = leader.name;
+  document.getElementById('logoutNav').style.display = 'block';
+  loadManageEvents();
+  loadManageAnnouncements();
+  loadAdminMessages();
+}
+
+function leaderLogout() {
+  sessionStorage.removeItem('eastcso_leader');
+  document.getElementById('loginSection').style.display = 'flex';
+  document.getElementById('adminDashboard').style.display = 'none';
+  document.getElementById('logoutNav').style.display = 'none';
+  document.getElementById('loginError').style.display = 'none';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+}
+
+// Auto-restore session
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = sessionStorage.getItem('eastcso_leader');
+  if (saved) showDashboard(JSON.parse(saved));
+});
+
+function showTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).style.display = 'block';
+  event.target.classList.add('active');
+}
+
+// Post Event
+function postEvent() {
+  const title = document.getElementById('evTitle').value.trim();
+  const desc = document.getElementById('evDesc').value.trim();
+  if (!title || !desc) { alert('Title and description are required.'); return; }
+  const leader = JSON.parse(sessionStorage.getItem('eastcso_leader'));
+  const events = JSON.parse(localStorage.getItem('eastcso_events') || '[]');
+  const imgFile = document.getElementById('evImage').files[0];
+  const saveEvent = (imgData) => {
+    events.unshift({
+      id: Date.now(),
+      title, description: desc,
+      eventDate: document.getElementById('evDate').value,
+      location: document.getElementById('evLocation').value,
+      image: imgData || '',
+      postedBy: leader.name,
+      date: new Date().toLocaleDateString()
+    });
+    localStorage.setItem('eastcso_events', JSON.stringify(events));
+    document.getElementById('evSuccess').style.display = 'block';
+    setTimeout(() => document.getElementById('evSuccess').style.display = 'none', 3000);
+    document.getElementById('evTitle').value = '';
+    document.getElementById('evDesc').value = '';
+    document.getElementById('evDate').value = '';
+    document.getElementById('evLocation').value = '';
+    document.getElementById('evImage').value = '';
+    loadManageEvents();
+  };
+  if (imgFile) {
+    const reader = new FileReader();
+    reader.onload = e => saveEvent(e.target.result);
+    reader.readAsDataURL(imgFile);
+  } else { saveEvent(''); }
+}
+
+// Post Announcement
+function postAnnouncement() {
+  const title = document.getElementById('anTitle').value.trim();
+  const desc = document.getElementById('anDesc').value.trim();
+  if (!title || !desc) { alert('Title and description are required.'); return; }
+  const leader = JSON.parse(sessionStorage.getItem('eastcso_leader'));
+  const announcements = JSON.parse(localStorage.getItem('eastcso_announcements') || '[]');
+  const imgFile = document.getElementById('anImage').files[0];
+  const saveAnn = (imgData) => {
+    announcements.unshift({
+      id: Date.now(),
+      title, description: desc,
+      image: imgData || '',
+      postedBy: leader.name,
+      date: new Date().toLocaleDateString()
+    });
+    localStorage.setItem('eastcso_announcements', JSON.stringify(announcements));
+    document.getElementById('anSuccess').style.display = 'block';
+    setTimeout(() => document.getElementById('anSuccess').style.display = 'none', 3000);
+    document.getElementById('anTitle').value = '';
+    document.getElementById('anDesc').value = '';
+    document.getElementById('anImage').value = '';
+    loadManageAnnouncements();
+  };
+  if (imgFile) {
+    const reader = new FileReader();
+    reader.onload = e => saveAnn(e.target.result);
+    reader.readAsDataURL(imgFile);
+  } else { saveAnn(''); }
+}
+
+// Delete Event
+function deleteEvent(id) {
+  if (!confirm('Delete this event?')) return;
+  let events = JSON.parse(localStorage.getItem('eastcso_events') || '[]');
+  events = events.filter(e => e.id !== id);
+  localStorage.setItem('eastcso_events', JSON.stringify(events));
+  loadManageEvents();
+}
+
+// Delete Announcement
+function deleteAnnouncement(id) {
+  if (!confirm('Delete this announcement?')) return;
+  let ann = JSON.parse(localStorage.getItem('eastcso_announcements') || '[]');
+  ann = ann.filter(a => a.id !== id);
+  localStorage.setItem('eastcso_announcements', JSON.stringify(ann));
+  loadManageAnnouncements();
+}
+
+function loadManageEvents() {
+  const events = JSON.parse(localStorage.getItem('eastcso_events') || '[]');
+  const el = document.getElementById('manageEventsContent');
+  if (!events.length) { el.innerHTML = '<p class="muted">No events yet.</p>'; return; }
+  el.innerHTML = events.map(ev => `
+    <div class="manage-item">
+      <div>
+        <strong>${ev.title}</strong><br/>
+        <small>${ev.date} — Posted by ${ev.postedBy}</small>
+      </div>
+      <button class="btn-delete" onclick="deleteEvent(${ev.id})">🗑 Delete</button>
+    </div>
+  `).join('');
+}
+
+function loadManageAnnouncements() {
+  const ann = JSON.parse(localStorage.getItem('eastcso_announcements') || '[]');
+  const el = document.getElementById('manageAnnouncementsContent');
+  if (!ann.length) { el.innerHTML = '<p class="muted">No announcements yet.</p>'; return; }
+  el.innerHTML = ann.map(a => `
+    <div class="manage-item">
+      <div>
+        <strong>${a.title}</strong><br/>
+        <small>${a.date} — Posted by ${a.postedBy}</small>
+      </div>
+      <button class="btn-delete" onclick="deleteAnnouncement(${a.id})">🗑 Delete</button>
+    </div>
+  `).join('');
+}
+
+function loadAdminMessages() {
+  const messages = JSON.parse(localStorage.getItem('eastcso_messages') || '[]');
+  const el = document.getElementById('adminMessages');
+  if (!messages.length) { el.innerHTML = '<p class="muted">No messages received yet.</p>'; return; }
+  el.innerHTML = messages.map((m, i) => `
+    <div class="manage-item" style="flex-direction:column;align-items:flex-start;gap:0.5rem;padding:1rem;border-radius:8px;background:#f8faff;border:1px solid #d4e2f4;margin-bottom:0.7rem;">
+      <div style="display:flex;width:100%;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <strong style="color:#0a3d62;">${escHtml(m.name)}</strong>
+          <span style="color:#6c7a89;font-size:0.82rem;margin-left:0.5rem;">&lt;${escHtml(m.email)}&gt;</span>
+          <span style="color:#aab;font-size:0.78rem;margin-left:0.5rem;">— ${m.date}</span>
+        </div>
+        <button class="btn-delete" onclick="deleteMessage(${i})" title="Delete this message" style="margin-left:1rem;flex-shrink:0;">🗑 Delete</button>
+      </div>
+      ${m.subject ? `<p style="font-weight:700;color:#1565a8;margin:0;font-size:0.88rem;">📌 ${escHtml(m.subject)}</p>` : ''}
+      <p style="margin:0;font-size:0.9rem;color:#333;line-height:1.6;">${escHtml(m.message)}</p>
+    </div>
+  `).join('');
+}
+
+function deleteMessage(index) {
+  if (!sessionStorage.getItem('eastcso_leader')) {
+    alert('⛔ Access denied. Only authorised leaders can delete messages.');
+    return;
+  }
+  if (!confirm('Delete this message? This cannot be undone.')) return;
+  const messages = JSON.parse(localStorage.getItem('eastcso_messages') || '[]');
+  messages.splice(index, 1);
+  localStorage.setItem('eastcso_messages', JSON.stringify(messages));
+  loadAdminMessages();
+}
+
+function deleteAllMessages() {
+  if (!sessionStorage.getItem('eastcso_leader')) {
+    alert('⛔ Access denied. Only authorised leaders can delete messages.');
+    return;
+  }
+  const messages = JSON.parse(localStorage.getItem('eastcso_messages') || '[]');
+  if (!messages.length) { alert('No messages to delete.'); return; }
+  if (!confirm(`Delete ALL ${messages.length} message(s)? This cannot be undone.`)) return;
+  localStorage.setItem('eastcso_messages', '[]');
+  loadAdminMessages();
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
